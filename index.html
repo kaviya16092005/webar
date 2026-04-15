@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cinderella AR</title>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+  <!-- AR.js -->
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body style="margin:0; overflow:hidden;">
+
+<a-scene embedded arjs>
+
+  <!-- Load Assets -->
+  <a-assets>
+    <a-asset-item id="cinderellaModel" src="cinderella_3d_model.glb"></a-asset-item>
+
+    <audio id="bgSound" src="https://cdn.pixabay.com/audio/2022/03/24/audio_c8c8a73467.mp3"></audio>
+  </a-assets>
+
+  <!-- Marker -->
+  <a-marker preset="hiro">
+
+    <!-- Cinderella Model -->
+    <a-entity 
+      gltf-model="#cinderellaModel"
+      position="0 0 0"
+      scale="0.5 0.5 0.5"
+      rotation="0 180 0"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 8000">
+    </a-entity>
+
+    <!-- Sound -->
+    <a-entity 
+      sound="src: #bgSound; autoplay: true; loop: true">
+    </a-entity>
+
+  </a-marker>
+
+  <!-- Camera -->
+  <a-entity camera></a-entity>
+
+</a-scene>
+
+</body>
+</html>
